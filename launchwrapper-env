@@ -2,6 +2,7 @@
 # Run command in environment, but without wine
 
 basedir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+workingdir="$PWD"
 cd "$basedir"
 
 # variables
@@ -15,9 +16,11 @@ export DXVK_STATE_CACHE_PATH="$dxvk_cache_dir"
 
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam_path"
 export PATH="$wine_path/bin/:$PATH"
+export LD_LIBRARY_PATH="/lib:/lib64:/usr/lib:/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export WINE_LARGE_ADDRESS_AWARE=1
 
 # esync and fsync cause issues
 unset WINEESYNC WINEFSYNC
 
+cd "$workingdir"
 exec "$@"

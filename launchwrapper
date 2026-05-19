@@ -2,6 +2,7 @@
 # Wrapper for launching wine programs in the prefix
 
 basedir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+workingdir="$PWD"
 cd "$basedir"
 
 source ./common.sh
@@ -29,4 +30,5 @@ fi
 #     exec "$basedir/launchwrapper-env" $GAMESCOPE -- "$wine_path/bin/wine" $FAF_LINUX_LAUNCH_DEBUGGER localhost:31900 "$@"
 # fi
 
+cd "$workingdir"
 exec "$basedir/launchwrapper-env" $GAMESCOPE "$wine_path/bin/wine" $WRAPPER "$@"

@@ -11,6 +11,7 @@ A set of scripts to automatically set up Supreme Commander: Forged Alliance with
      - Nvidia drivers: make sure to have `libnvidia-gl-xxx:i386` (where X is the major version returned by `nvidia-smi`) installed.
    - Fedora and Red Hat-based:
      - `sudo dnf install git wget jq cabextract vulkan-loader.x86_64 vulkan-loader.i686 pulseaudio-libs.x86_64 pulseaudio-libs.i686 freetype.x86_64 freetype.i686 libXcomposite.x86_64 libXcomposite.i686 libXrandr.x86_64 libXrandr.i686 libXfixes.x86_64 libXfixes.i686 libXcursor.x86_64 libXcursor.i686 libXi.x86_64 libXi.i686 systemd-libs.i686`
+     - If Proton crashes immediately with `wine-preloader` or `cannot execute binary file`, run `tools/fedora-runtime-fix.sh` from this repository after `./setup.sh` has completed. If it reports MinGW host libraries in the linker cache, you can apply the system-wide cleanup with `tools/fedora-runtime-fix.sh --fix-system`.
    - Arch Linux and derivatives (Manjaro, EndeavourOS, etc):
      - If you haven't enabled `multilib` in `pacman` yet, go to edit file `/etc/pacman.conf` and make sure the following are uncommented (including header):
          ```

@@ -2,6 +2,7 @@
 /faf-client-*
 !/faf-client-vm-options.txt
 /dxvk-*
+/openjfx-cache/
 *.tar.gz
 *.zip
 /jdk-*

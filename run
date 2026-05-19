@@ -12,6 +12,8 @@ if [[ "$ice_adapter_debug" == "1" ]]; then
 fi
 
 export INSTALL4J_JAVA_HOME="$basedir/$java_path"
+mkdir -p "$basedir/openjfx-cache"
+export INSTALL4J_ADD_VM_PARAMS="${INSTALL4J_ADD_VM_PARAMS:+$INSTALL4J_ADD_VM_PARAMS }-Djavafx.cachedir=$basedir/openjfx-cache"
 
 # fork updater into background
 ./update.sh autoupdate-notify &

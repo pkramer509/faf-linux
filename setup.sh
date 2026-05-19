@@ -152,6 +152,22 @@ for library in "${required_libs[@]}"; do
     fi
 done
 
+first_32bit_libc="$(
+    grep -F "libc.so.6 (libc6)" <<< "$ld_cache" | head -n 1 | sed 's/^.* => //'
+)"
+
+if [[ "$first_32bit_libc" == *w64-mingw32* ]]; then
+    echo
+    echo "The dynamic linker is resolving 32-bit Linux libc to a MinGW path:"
+    echo "  $first_32bit_libc"
+    echo
+    echo "This breaks Proton/Wine and can cause wineboot to segfault."
+    echo "Please remove the MinGW host library entries from /etc/ld.so.conf.d,"
+    echo "or uninstall the package that installed them, then run 'sudo ldconfig'."
+    echo "On Fedora, these entries are commonly from mingw32-filesystem or mingw64-filesystem."
+    exit 1
+fi
+
 if [[ "${#not_found[@]}" != "0" ]]; then
     echo
     echo "Could not find the following libraries:"
